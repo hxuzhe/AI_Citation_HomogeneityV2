@@ -1,0 +1,5 @@
+﻿check,count
+citation rows without matching answer,0
+answer rows with declared link count differing from released citation-row count,0
+answer rows matching auxiliary queries.csv verbatim,2
+auxiliary query texts matching actual answer texts verbatim,1

@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+.env.*
+.runtime/
+.project_packages/
+.semantic_packages/
+.nlp_tools/
+data/raw/github_original/
+data/interim/*
+data/processed/*
+data/features/*
+outputs/logs/*
+outputs/models/*
+!**/.gitkeep

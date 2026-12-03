@@ -1,0 +1,8 @@
+﻿platforms,queries
+ai_mode + gemini,3780
+ai_mode + chatgpt + copilot + gemini + grok + perplexity,940
+ai_mode,220
+ai_mode + chatgpt + copilot + gemini + grok,20
+ai_mode + chatgpt + copilot + gemini + perplexity,20
+ai_mode + chatgpt + copilot + gemini,10
+ai_mode + chatgpt + gemini + grok + perplexity,10

@@ -1,0 +1,6 @@
+﻿platform,ai_mode,chatgpt,copilot,gemini,grok
+ai_mode,,989.0,987.0,4714.0,964.0
+chatgpt,989.0,,880.0,425.0,851.0
+copilot,987.0,880.0,,898.0,940.0
+gemini,4714.0,425.0,898.0,,862.0
+grok,964.0,851.0,940.0,862.0,

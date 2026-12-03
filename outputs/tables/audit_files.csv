@@ -1,0 +1,6 @@
+﻿file,rows,columns,missing_cells,exact_duplicate_rows
+answers.csv,13710,11,2930,0
+citations.csv,153425,21,1029686,0
+queries.csv,520,4,0,0
+serp.csv,44348,6,0,0
+source_pages.csv,11344,35,27500,0

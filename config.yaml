@@ -1,0 +1,11 @@
+dataset: danishashko/ai-citation-patterns
+source: https://github.com/danishashko/ai-citation-patterns
+seed: 20261202
+test_size: 0.22
+folds: 5
+bootstrap_draws: 1499
+permutation_draws: 1999
+search_iterations: 4
+max_dense_cluster_rows: 1000
+cluster_k: [2, 3, 4, 5, 6, 8, 10]
+topic_k: [4, 6, 8, 10, 12, 15]

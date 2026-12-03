@@ -1,0 +1,10 @@
+filename,url,status,bytes,sha256,retrieved_utc
+answers.csv,https://raw.githubusercontent.com/danishashko/ai-citation-patterns/main/data/parsed/answers.csv,saved,1651258,0176aa643bd9ecc93647e2de4c70cd3ea6674aa3ed1aceb459720c5743bcde5e,2026-12-01T16:05:36.568629+00:00
+citations.csv,https://raw.githubusercontent.com/danishashko/ai-citation-patterns/main/data/parsed/citations.csv,saved,72382091,3b8ef30579254249e4b53271aa9b0148e1ac355efe127265450985ecc018ecf8,2026-12-01T16:06:25.585384+00:00
+queries.csv,https://raw.githubusercontent.com/danishashko/ai-citation-patterns/main/queries/queries.csv,saved,35737,98c5712950f8b86f7cb120fa817581bd2f1d0aa4de96b2910bda4476ad84f917,2026-12-01T16:05:35.400588+00:00
+serp.csv,https://raw.githubusercontent.com/danishashko/ai-citation-patterns/main/data/parsed/serp.csv,saved,11090394,d4a5a9bf41033883b042c3686659af42d82573698f9ecbda180029bd6f131572,2026-12-01T16:05:58.318499+00:00
+source_pages.csv,https://raw.githubusercontent.com/danishashko/ai-citation-patterns/main/data/parsed/source_pages.csv,saved,11923562,463508dc066e79f1c1b8fb46aeed4f9a4a24c5ea7d2d18cb6251f4c42561685c,2026-12-01T16:05:43.307212+00:00
+README.md,https://raw.githubusercontent.com/danishashko/ai-citation-patterns/main/README.md,saved,5117,71128e59bca1984fd750ca7157f1976935e71c2b491d040d3a5bf8136a6687e8,2026-12-01T16:05:34.642365+00:00
+LICENSE,https://raw.githubusercontent.com/danishashko/ai-citation-patterns/main/LICENSE,saved,1056,75486ea0af9309140ca6e2c401d7e67bea8f4892344e5707f6394dc5e83dfc44,2026-12-01T16:05:37.437370+00:00
+collector.py,https://raw.githubusercontent.com/danishashko/ai-citation-patterns/main/scripts/01_collect_ai_mode.py,saved,10161,c540705342d2e998c0993b252e9e71ddf9441fbe80906b31936534f8f431df74,2026-12-01T16:05:34.013826+00:00
+original_analysis.py,https://raw.githubusercontent.com/danishashko/ai-citation-patterns/main/scripts/05_analyze_patterns.py,saved,16418,43da5ef533e3169097ab89ea226a4444fb0f11f7d0148b008f1884622badf4ee,2026-12-01T16:05:34.264369+00:00

@@ -1,0 +1,3 @@
+﻿partition,rows,queries,families
+test,2593,1051,972
+train,9917,3670,3445

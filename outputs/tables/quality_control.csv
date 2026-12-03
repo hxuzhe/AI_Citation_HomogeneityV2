@@ -1,0 +1,18 @@
+﻿check,passed
+All downloaded files retained and match the manifest,True
+Stable answer key and citation foreign key,True
+Released counts reconcile at response grain,True
+Responses with no released links preserved,True
+Main pair rows observed and unique,True
+No bogus Perplexity empty citations in main pairs,True
+"Pair union, intersection and undefined label treatment",True
+Alternative similarities bounded,True
+Candidate positives tie to deduplicated marked citations,True
+Platform HHI independently recalculated,True
+ML dataset equals defined pair outcomes,True
+No exact or grouped query leakage,True
+All regressors scored on exactly one common holdout,True
+All classifiers use the common held-out dataset,True
+Every held-out prediction joins to the same test keys,True
+Network edges and incidence reconcile,True
+Every figure exported in both formats and multiple modules covered,True

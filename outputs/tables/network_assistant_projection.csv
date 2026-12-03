@@ -1,0 +1,11 @@
+﻿platform_a,platform_b,shared_domains
+ai_mode,grok,816
+ai_mode,copilot,429
+ai_mode,chatgpt,199
+ai_mode,gemini,1537
+chatgpt,gemini,154
+chatgpt,grok,228
+chatgpt,copilot,201
+copilot,gemini,358
+copilot,grok,547
+gemini,grok,630
