@@ -1,0 +1,15 @@
+﻿check,passed
+Stable query and answer keys,True
+Raw links reconcile at answer grain,True
+Pair units are unique,True
+Intersection and union identity,True
+Each null uses the observed both-citing cohort,True
+Excess measure ties to observed minus random baseline,True
+Candidate keys unique,True
+Target absent from candidate donors,True
+Candidate labels recomputed against raw marked links,True
+No question or family between train and test,True
+Held-out predictions use the same test candidates,True
+Report links resolve,True
+Report includes figures and paired PDF,True
+All Python source files parse,True

@@ -1,0 +1,11 @@
+﻿platform_a,platform_b,matched,valid,both_empty,one_empty
+ai_mode,chatgpt,1000,989,11,808
+ai_mode,copilot,990,987,3,129
+ai_mode,gemini,4780,4714,66,2830
+ai_mode,grok,970,964,6,121
+chatgpt,copilot,990,880,110,710
+chatgpt,gemini,1000,425,575,320
+chatgpt,grok,970,851,119,674
+copilot,gemini,990,898,92,586
+copilot,grok,960,940,20,197
+gemini,grok,970,862,108,541

@@ -1,5 +1,0 @@
-﻿relationship,key,rows,matched,unmatched
-citations -> answers,snapshot_id / platform / query / country,153425,153425,0
-answers -> auxiliary queries,query,13710,2,13708
-organic search -> observed query,query,44348,44348,0
-source pages -> citation position,snapshot_id / platform / query / country / citation_index,11344,11344,0

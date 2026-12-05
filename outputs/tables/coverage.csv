@@ -1,0 +1,7 @@
+﻿platform,answers,raw_link_answers,marked_answers,links,true_flags,unknown_flags
+ai_mode,5000,4913,4908.0,88392,14713,0
+chatgpt,1000,183,183.0,3529,1805,0
+copilot,990,868,868.0,8779,8779,0
+gemini,4780,1911,1909.0,13487,13463,0
+grok,970,857,850.0,30676,5485,0
+perplexity,970,970,0.0,8562,0,0

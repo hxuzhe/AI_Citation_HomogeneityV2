@@ -1,6 +1,0 @@
-﻿platform,ai_mode,chatgpt,copilot,gemini,grok
-ai_mode,,0.0,0.0,0.0,0.125
-chatgpt,0.0,,0.0,0.0,0.0
-copilot,0.0,0.0,,0.0,0.09090909090909091
-gemini,0.0,0.0,0.0,,0.0
-grok,0.125,0.0,0.09090909090909091,0.0,

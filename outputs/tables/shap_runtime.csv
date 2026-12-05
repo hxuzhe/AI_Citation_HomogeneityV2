@@ -1,4 +1,0 @@
-﻿model,method,status,rows
-ExtraTrees,TreeExplainer,executed,240
-Ridge,LinearExplainer,executed,240
-ExtraTrees,KernelExplainer,executed,10

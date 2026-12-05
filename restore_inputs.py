@@ -45,9 +45,9 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--semantic-model", action="store_true")
     args = parser.parse_args()
-    with (RAW / "source_manifest.csv").open(encoding="utf-8-sig", newline="") as handle:
+    with (ROOT / "data" / "source_manifest.csv").open(encoding="utf-8-sig", newline="") as handle:
         for row in csv.DictReader(handle):
-            download(row["url"], RAW / "github_original" / row["filename"], row["sha256"])
+            download(row["source_url"], RAW / row["filename"], row["sha256"])
     if args.semantic_model:
         for file in MODEL_FILES:
             download(MODEL_SOURCE + file, MODEL / file, WEIGHTS_SHA256 if file.endswith(".safetensors") else None)

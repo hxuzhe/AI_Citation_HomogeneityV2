@@ -1,2 +1,0 @@
-﻿method,specification,observations,clusters,noise,silhouette,calinski_harabasz,davies_bouldin,topic_ari,topic_nmi,inertia
-KMeans,tfidf; k=10,8718,10,0,0.2446603063614064,586.1311117178043,2.2583570485555704,0.007313526607937256,0.017023191921276673,5145.04380377163
