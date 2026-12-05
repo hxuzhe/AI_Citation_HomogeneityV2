@@ -28,12 +28,20 @@ def setup_runtime():
 
 def main():
     setup_runtime()
-    from src import data,homogeneity,learning,sensitivity,report,verification
+    from src import report, verification
     if "--finalize" not in sys.argv[1:]:
+        from src import (coverage_study, data, homogeneity, learning, overlap_learning, panels,
+                         sensitivity, source_structure, text_clusters)
         data.analyze()
         homogeneity.analyze()
         learning.analyze()
         sensitivity.analyze()
+        coverage_study.analyze()
+        source_structure.analyze()
+        panels.analyze()
+        text_clusters.text()
+        text_clusters.portfolios()
+        overlap_learning.analyze()
     report.render()
     verification.analyze()
     from src.notebooks import execute

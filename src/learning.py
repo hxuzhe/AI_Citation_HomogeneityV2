@@ -300,6 +300,10 @@ def analyze():
          queries=("query_id","nunique"),families=("family","nunique")).reset_index())
     emb,emb_status=fixed_embeddings(q)
     print("Sentence embeddings:",emb_status,flush=True)
+    if emb is not None:
+        np.save(DERIVED/"question_embeddings.npy",emb)
+    else:
+        (DERIVED/"question_embeddings.npy").unlink(missing_ok=True)
     def build():return Features(q,history,emb)
     models=regressors()
     from sklearn.base import clone

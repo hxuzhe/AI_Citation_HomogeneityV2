@@ -1,6 +1,7 @@
 """Reconcile the panel and prediction experiments and export portable result tables."""
 from pathlib import Path
 import ast
+import json
 import re
 
 import numpy as np
@@ -73,6 +74,20 @@ def analyze():
     verify("No question or family between train and test",set(train.family).isdisjoint(test.family) and set(train.query_id).isdisjoint(test.query_id))
     verify("Held-out predictions use the same test candidates",pred.groupby("model").size().eq(len(test)).all() and
            pred.merge(test[keys],on=keys,how="left",indicator=True,validate="many_to_one")._merge.eq("both").all())
+    curve=pd.read_csv(OUT/"coverage_curve.csv").query("scenario=='marked_domain' and cohort=='same_all_platforms'").sort_values("assistants")
+    verify("Distinct-source increments grow on the same questions",curve.queries.nunique()==1 and
+           np.allclose(curve["mean_added"],np.diff(np.r_[0,curve["mean_union"]])) and curve.mean_added.ge(0).all())
+    observed=pd.read_parquet(DERIVED/"query_assistant_domain_panel.parquet")
+    verify("Observed candidate zeros match the citation panel",len(observed)>len(actual) and
+           int(observed.cited.sum())==len(actual) and observed.cited.eq(observed.citation_count.gt(0)).all())
+    pair_ml=pd.read_parquet(DERIVED/"pair_model_split.parquet")
+    verify("Overlap forecasting isolates related questions",pair_ml.groupby("family").partition.nunique().eq(1).all())
+    regression=pd.read_csv(OUT/"overlap_regression_test.csv")
+    verify("Unclipped and clipped evaluations use the same records",regression.groupby("model").rows.nunique().eq(1).all()
+           and regression.groupby("model").predictions.nunique().eq(2).all())
+    core=pd.read_csv(OUT/"network_domain_core.csv")
+    verify("Domain projection stays within the declared core",len(set(core.domain_a)|set(core.domain_b))<=75
+           and len(core)<=75*74//2 and core.shared_platforms.between(1,5).all())
     rep=Path("outputs/reports/FINAL_REPORT.md")
     md=rep.read_text(encoding="utf-8")
     links=re.findall(r"\]\(([^)]+)\)",md)
@@ -85,7 +100,10 @@ def analyze():
         ast.parse(f.read_text(encoding="utf-8-sig"))
     verify("All Python source files parse",True)
     save("validation",pd.DataFrame(checks,columns=["check","passed"]))
-    print(f"Validation: {len(checks)} passed; workbook: {workbook()} sheets",flush=True)
+    sheets=workbook()
+    Path("outputs/logs/expanded_validation.json").write_text(
+        json.dumps({"checks":len(checks),"sheets":sheets}),encoding="utf-8")
+    print(f"Validation: {len(checks)} passed; workbook: {sheets} sheets",flush=True)
 
 
 if __name__=="__main__":

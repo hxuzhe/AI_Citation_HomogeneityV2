@@ -9,6 +9,7 @@ import matplotlib.pyplot as plt
 from matplotlib.ticker import PercentFormatter
 import numpy as np
 import pandas as pd
+from src.expanded_report import coverage_section, experiment_appendix
 
 FIG=Path("outputs/figures")
 TAB=Path("outputs/tables")
@@ -141,6 +142,7 @@ def render():
     recovered=int(candidate.recoverable_domains.sum())
     article_sha=Path("data/raw/upstream_commit.txt").read_text().strip()
     cn=concentration.sort_values("hhi",ascending=False)
+    main_coverage=read("coverage_curve").query("scenario=='marked_domain' and cohort=='same_all_platforms'").set_index("assistants")
     charts(strict,coverage,concentration,model,tr,winner,marked)
     t1=table(["平台","已捕获回答","抓取链接","标记链接","有标记域名的回答"],[
         (LABEL[r.platform],f"{r.answers:,}",f"{r.links:,}",f"{r.true_flags:,}",f"{r.marked_answers:.0f}") for r in coverage.itertuples()])
@@ -165,7 +167,7 @@ def render():
     sbert="已运行" if m["sbert"]=="executed" else "本次环境未运行，保留 TF-IDF 方法"
     explanation="SHAP 解释已运行，附录图展示模型依赖的主要特征。" if m["shap"]=="executed" else "以留出集的分组置换重要性解释模型。"
     lines=[
-        "# 报告就要交了，三个 AI 都指向同一批网站，真算多核查了两遍吗？",
+        "# 兼听则明：向多个AI提问真的提高信息覆盖度了吗？",
         "",
         "生成式 AI 搜索中的算法同质化与信息集中 · 基于 AI Citation Patterns",
         "",
@@ -173,7 +175,7 @@ def render():
         "",
         "把一条关键判断写进报告前，你换了两个 AI 助手，希望找到更多证据。三个回答给出的语气可能都很肯定，但如果链接来自同一批网站，你实际增加了多少可核查的来源？本项目从这个决策出发，研究三件事：同题引用有多像，超过共同主题和热门网站能解释的重叠有多少，以及平台是否仍保有各自的引用偏好。",
         "",
-        f"先交代答案：在可比较的 {len(strict)} 组平台对中，{beta} 组的实际同题重叠高于保留主题、来源数量和网站引用频次的随机基线，经多重检验校正后仍成立。{strongest} 的双边有来源样本平均重叠为 {best.observed:.3f}。结果描述的是对外可观察的引用选择。网站相同的两条引文可以指向不同文章，网站不同的两条引文也可能转载自同一原文。证据独立性需要回到文章和原始资料核查。 [同题检验](../tables/homogeneity_nulls.csv)",
+        f"在五个平台都有标记引用的 {int(main_coverage.loc[1,'queries'])} 道共同题上，平均覆盖从问一个平台的 {main_coverage.loc[1,'mean_union']:.1f} 个域名增加到问五个平台的 {main_coverage.loc[5,'mean_union']:.1f} 个。越往后，新增越少。同题之间也存在趋同，{beta}/{len(strict)} 个平台组合的引用重叠高于保留主题、来源数和网站引用频次的随机基线。域名数衡量可追查的来源范围，独立证据仍需核验。 [覆盖曲线](../tables/coverage_curve.csv) · [同题检验](../tables/homogeneity_nulls.csv)",
         "",
         "## 二、数据如何收集，又怎样变成可比较的记录",
         "",
@@ -188,9 +190,10 @@ def render():
         "图 1 先看有多少回答可供分析，再看其中有多少留下了可比引用。两条柱子相差大时，比较引用重叠尤其需要限定样本。",
         "",
         figure("coverage","各平台已捕获回答和带标记注册域名的回答","图 1　浅色为捕获回答数，深色为其中有标记域名的回答数。Perplexity 的深色为零只表示这次公开标记。","coverage"),
-        "## 三、实证主线：实际重叠有多少是超额重叠",
+        *coverage_section(read,fig,export,table,figure,LABEL),
+        "## 四、为什么多问几个平台仍会遇到同一批网站",
         "",
-        "### 3.1 平台内的来源集中",
+        "### 4.1 平台内的来源集中",
         "",
         "同一回答重复出现同一注册域名只计一次。HHI 把各域名的引用份额平方后相加，因此更看重头部来源。熵的指数把实际的长尾分布换算成等份额的网站数量。Gini 描述各网站之间引用次数的差距。本文同时给出更直观的前十大域名份额。",
         "",
@@ -199,7 +202,7 @@ def render():
         "图 2 用来比较一小批热门网站在各平台引用分配中的分量。柱越长，头部十个来源占该平台的引用份额越大。",
         "",
         figure("concentration","前十域名占各平台标记引用的份额",f"图 2　横轴是各平台回答–域名事件的份额。HHI 排名首位是 {LABEL[cn.iloc[0].platform]}，其样本覆盖另见表 1。","concentration"),
-        "### 3.2 同一道题的重叠及零值",
+        "### 4.2 同一道题的重叠及零值",
         "",
         "假设第一个平台引用 A、B，第二个平台引用 B、C。共同出现一个域名，两个回答共出现三个不同域名，重叠度为三分之一，第二个平台提供一个新增域名。这个例子是示意。正式分析的 Jaccard 采用相同规则。一方无来源时可计算零，双方无来源时分母为零。主推断使用双方至少一个标记来源的题目。",
         "",
@@ -208,7 +211,7 @@ def render():
         figure("coverage_effect","比较单边为空可能出现和双方有来源的重叠","图 3　横轴为同题平均 Jaccard。两种样本的差距不能解释为平台算法改变。","pair_sensitivity"),
         f"如果先看 {LABEL[best.platform_a]} 再看 {LABEL[best.platform_b]}，在该组合双方都有来源的题目里，第二个平台平均增加 {add_row.mean_new_a_to_b:.1f} 个不同注册域名；反过来顺序是 {add_row.mean_new_b_to_a:.1f} 个。这个量对调研流程更直观，仍需要人工确认网页是否提供独立证据。 [方向性增量](../tables/pair_sensitivity.csv)",
         "",
-        "### 3.3 比随机基线高多少",
+        "### 4.3 比随机基线高多少",
         "",
         "第一条基线在同一主题内打乱两个平台回答与问题的对应。第二条还要求每一次交换都发生在来源数完全相同的组内，所以每道题两边的来源数量、每个平台在题目块内的网站引用次数和主题都保留。两条基线各用 499 次重排。严格基线会锁住较稀少的回答类型，表中给出仍能参与重排的题目比例。区间用识别出的问题族做 999 次自助重复抽样。检验按各基线的所有平台组合做 Holm 校正。",
         "",
@@ -225,7 +228,7 @@ def render():
         "",
         "六平台全部抓取链接与单边为空的敏感性结果另列。 [超额重叠复算](../tables/null_sensitivity.csv) · [其他口径明细](../tables/pair_sensitivity.csv)",
         "",
-        "## 四、机器学习：来源选择能预测吗，平台偏好能迁移吗",
+        "## 五、机器学习：来源选择能预测吗，平台偏好能迁移吗",
         "",
         f"主任务是给定题目、平台和候选域名，预测目标平台会不会引用。先从其他平台对该题的标记引用中形成名单，再用目标平台的记录给名单中的网站标注。目标平台独家引用的网站不会进入该名单，全样本候选名单只覆盖 {recovered:,}/{full:,} 个已知标记回答–域名事件（{recovered/full:.1%}）。这是互相可见候选集合中的预测。实际应用需要先取得至少一个其他平台的候选来源。 [逐平台候选覆盖](../tables/candidate_universe.csv)",
         "",
@@ -251,11 +254,12 @@ def render():
         "",
         t5,
         "",
-        "## 五、把结果变成调研与审计决策",
+        *experiment_appendix(read,fig,export,table,figure,LABEL),
+        "## 六、把结果变成调研与审计决策",
         "",
         "同题重叠检验说明，换一个平台仍可能遇见共同来源。做调研时可以用平台补全候选材料，再追溯作者、文章和原始出处。要衡量新增证据，先对来源去重，再人工区分独立调查、转载和同一原始资料。",
         "",
-        "采购团队可以用同一组实际题目同时试两个助手，分别记录有效引用覆盖、重复域名数、新增可核查来源数与人工复核工时。平台管理者可以同时监测头部来源份额和主题内超额重叠。政策与审计团队可以要求披露模型版本、问答状态、候选链接与实际展示引文的定义，并用跨时间、同题共同样本复查差异。仅凭本样本的重叠无法确认搜索算法共享、内容质量或垄断行为。",
+        "采购团队可以拿同一组实际业务问题对比候选组合，记录每增加一个助手带来的新增可核查来源数和人工复核工时。已有主用平台时，先看方向性增量，再抽查新增来源是否能追到原始资料。平台管理者可以同时监测头部来源份额和主题内超额重叠。政策与审计团队可以要求披露模型版本、问答状态、候选链接与实际展示引文的定义，并用跨时间、同题共同样本复查差异。对算法共享、内容质量和竞争影响的判断分别需要机制、资料质量和市场证据。",
         "",
         "## 附录　来源偏好与实验诊断",
         "",

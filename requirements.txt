@@ -18,3 +18,8 @@ shap==0.49.1
 cloudpickle==3.1.2
 sentence-transformers==4.1.0
 transformers==4.51.3
+catboost==1.2.8
+umap-learn==0.6.0
+hdbscan==0.8.44
+igraph==1.0.0
+leidenalg==0.12.0

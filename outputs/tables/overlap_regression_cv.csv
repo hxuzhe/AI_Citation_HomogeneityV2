@@ -1,0 +1,18 @@
+﻿model,cv_rmse,parameters
+ExtraTrees,0.15640280207451904,"{""min_samples_leaf"": 8, ""max_depth"": 14}"
+Lasso,0.15652810521739438,{}
+BayesianRidge,0.1567218033463719,{}
+ElasticNet,0.1567926662054525,{}
+catboost,0.15702674740535044,"{""l2_leaf_reg"": 6, ""depth"": 5}"
+xgboost,0.15784576934738878,"{""max_depth"": 2, ""learning_rate"": 0.065}"
+RandomForest,0.15810977079119284,"{""min_samples_leaf"": 24, ""max_depth"": 9}"
+lightgbm,0.15839181084780082,"{""num_leaves"": 8, ""min_child_samples"": 35}"
+GradientBoosting,0.15850502217984183,{}
+Ridge,0.15956307699361028,{}
+SVR,0.15976038223115688,"{""C"": 0.08, ""epsilon"": 0.06}"
+Linear,0.16024252557000288,{}
+Dummy,0.16044165589766157,{}
+HistGradientBoosting,0.16050639364239142,{}
+KNN,0.16222564086494606,{}
+DecisionTree,0.17969319229078518,{}
+MLP,0.20308561371751688,"{""alpha"": 0.1, ""hidden_layer_sizes"": [24]}"

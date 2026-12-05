@@ -1,10 +1,12 @@
-# 生成式 AI 搜索中的算法同质化与信息集中
+# 兼听则明：向多个AI提问真的提高信息覆盖度了吗？
 
-**项目问题**　当不同 AI 平台回答同一道题时，它们是否比主题、来源数量和网站流行度所能解释的程度更倾向于引用同一来源？平台自己的引用偏好能否在未参与训练的问题上重复出现？
+**项目问题**　对同一道题追加一个 AI 助手，平均能新增多少可核查的来源？实际的同题重叠有多少超过主题、来源数量和网站频次可解释的随机基线？问题文本和平台组合能否预测这种重叠？
 
 - [阅读研究报告](outputs/reports/FINAL_REPORT.md)
 - [下载结果工作簿](outputs/tables/research_results.xlsx)
 - [方法与限制](docs/METHODOLOGY.md)
+- [数据限制](docs/LIMITATIONS.md)
+- [行动计划逐项验收](docs/PLAN_COVERAGE.md)
 - [固定版本与输入校验清单](data/source_manifest.csv)
 - [执行过的 Notebook](notebooks)
 

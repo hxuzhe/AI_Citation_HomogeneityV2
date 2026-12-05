@@ -10,6 +10,11 @@ Target absent from candidate donors,True
 Candidate labels recomputed against raw marked links,True
 No question or family between train and test,True
 Held-out predictions use the same test candidates,True
+Distinct-source increments grow on the same questions,True
+Observed candidate zeros match the citation panel,True
+Overlap forecasting isolates related questions,True
+Unclipped and clipped evaluations use the same records,True
+Domain projection stays within the declared core,True
 Report links resolve,True
 Report includes figures and paired PDF,True
 All Python source files parse,True
