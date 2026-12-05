@@ -1,5 +1,6 @@
 """Build and execute reader-facing notebooks against results of the full pipeline."""
 from pathlib import Path
+import asyncio
 import json
 import sys
 import time
@@ -35,6 +36,10 @@ METHODS={
 
 
 def execute():
+    # Use the event loop supported by ZeroMQ on Env1 and release its kernel promptly.
+    on_windows = sys.platform == "win32"
+    if on_windows:
+        asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
     root=Path.cwd()
     kernel=root/".runtime/jupyter/kernels/env1-rebuild"
     kernel.mkdir(parents=True,exist_ok=True)
@@ -58,7 +63,9 @@ def execute():
             " [研究报告](../outputs/reports/FINAL_REPORT.md)。\n\n"+
             "\n".join(f"- [{name}](../outputs/tables/{name}.csv)" for name in tables)))
         start=time.monotonic()
-        NotebookClient(doc,kernel_name="env1-rebuild",timeout=180,resources={"metadata":{"path":str(root)}}).execute()
+        NotebookClient(doc,kernel_name="env1-rebuild",timeout=180,
+                       shutdown_kernel="immediate" if on_windows else "graceful",
+                       resources={"metadata":{"path":str(root)}}).execute()
         assert all(c.execution_count is not None and all(o.output_type!="error" for o in c.outputs)
                    for c in doc.cells if c.cell_type=="code")
         dest=root/"notebooks"/f"{stem}.ipynb"
